@@ -1,0 +1,81 @@
+﻿@model IEnumerable<ClothingECommerce.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="page-title text-center mb-4">Our Products</h1>
+        </div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <div class="category-filter">
+                <a asp-action="Index"
+                   asp-route-categoryId=""
+                   class="btn btn-filter @(ViewBag.SelectedCategoryId == null ? "active" : "")">All</a>
+                @if (ViewBag.Categories != null)
+                {
+                    foreach (var category in ViewBag.Categories as List<ClothingECommerce.Models.Category>)
+                    {
+                        <a asp-action="Index"
+                           asp-route-categoryId="@category.Id"
+                           class="btn btn-filter @(ViewBag.SelectedCategoryId == category.Id ? "active" : "")">
+                            @category.Name
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="product-card h-100">
+                    <div class="product-image-container position-relative">
+                        <img src="@product.ImageUrl" alt="@product.Name" class="product-image img-fluid" />
+                        <div class="product-badge position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-success">@((product.StockQuantity > 0) ? "In Stock" : "Out of Stock")</span>
+                        </div>
+                        <div class="product-overlay position-absolute top-50 start-50 translate-middle d-flex gap-2" style="display:none;">
+                            <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-primary btn-sm me-2">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    <i class="fas fa-cart-plus"></i> Add
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="product-info mt-3">
+                        <h5 class="product-title">@product.Name</h5>
+                        <p class="product-category">@product.Category?.Name</p>
+                        <div class="product-details">
+                            <span class="product-size">Size: @product.Size</span>
+                            <span class="product-color">Color: @product.Color</span>
+                        </div>
+                        <p class="product-price">$@product.Price</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="row">
+            <div class="col-12 text-center py-5">
+                <h3>No products found</h3>
+                <p class="text-muted">Try selecting a different category</p>
+            </div>
+        </div>
+    }
+</div>

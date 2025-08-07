@@ -1,0 +1,94 @@
+﻿@model IEnumerable<ClothingECommerce.Models.CartItem>
+@{
+    ViewData["Title"] = "Shopping Cart";
+    decimal total = 0;
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="page-title mb-4">
+                <i class="fas fa-shopping-cart me-2"></i>Shopping Cart
+            </h1>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            <div class="col-lg-8">
+                @foreach (var item in Model)
+                {
+                    total += item.Product.Price * item.Quantity;
+                    <div class="cart-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-2">
+                                <img src="@item.Product.ImageUrl" alt="@item.Product.Name" class="cart-item-image" />
+                            </div>
+                            <div class="col-md-4">
+                                <h5 class="cart-item-title">@item.Product.Name</h5>
+                                <p class="cart-item-details">
+                                    Size: @item.Product.Size | Color: @item.Product.Color
+                                </p>
+                            </div>
+                            <div class="col-md-2">
+                                <form asp-action="UpdateQuantity" method="post" class="quantity-form">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <input type="number" name="quantity" value="@item.Quantity" min="1"
+                                           class="form-control form-control-sm" onchange="this.form.submit()" />
+                                </form>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="cart-item-price">$@(item.Product.Price* item.Quantity)</span>
+                            </div>
+                            <div class="col-md-2">
+                                <form asp-action="RemoveFromCart" method="post">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Remove this item from cart?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h4>Order Summary</h4>
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span>$@total</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Shipping:</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total:</span>
+                        <span>$@total</span>
+                    </div>
+                    <button class="btn btn-primary btn-lg w-100 mt-3">
+                        <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-12 text-center py-5">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart fa-5x text-muted mb-3"></i>
+                    <h3>Your cart is empty</h3>
+                    <p class="text-muted mb-4">Add some items to get started</p>
+                    <a href="@Url.Action("Index", "Products")" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-bag me-2"></i>Start Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

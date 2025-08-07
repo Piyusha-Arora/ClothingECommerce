@@ -1,0 +1,72 @@
+﻿@model IEnumerable<ClothingECommerce.Models.Product>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Welcome to ClothingStore</h1>
+        <p class="hero-subtitle">Discover the latest trends in fashion</p>
+        <a href="@Url.Action("Index", "Products")" class="btn btn-hero">Shop Now</a>
+    </div>
+</div>
+
+<!-- Featured Products -->
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Check out our most popular items</p>
+        </div>
+    </div>
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="@product.ImageUrl" alt="@product.Name" class="product-image">
+                        <div class="product-overlay">
+                            <a href="@Url.Action("Details", "Products", new { id = product.Id })" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-title">@product.Name</h5>
+                        <p class="product-category">@product.Category.Name</p>
+                        <p class="product-price">$@product.Price</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="features-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-item">
+                    <i class="fas fa-shipping-fast fa-3x text-primary mb-3"></i>
+                    <h4>Free Shipping</h4>
+                    <p>Free shipping on all orders over $50</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-item">
+                    <i class="fas fa-undo-alt fa-3x text-primary mb-3"></i>
+                    <h4>Easy Returns</h4>
+                    <p>30-day return policy on all items</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-item">
+                    <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                    <h4>24/7 Support</h4>
+                    <p>Customer support available around the clock</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
